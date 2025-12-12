@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>키아프</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="script/jquery-3.7.1.min.js"></script>
+    <script src="script/custom.js"></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="wrap">
+      <header>
+        <h1>
+          <a href="index.html">
+            <img src="img/imageye___-_imgi_1_logo (1).png" alt="Kiaf Logo" />
+          </a>
+        </h1>
+
+        <nav>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Exhibitors</a></li>
+            <li><a href="#">Program</a></li>
+            <li><a href="#">Partners</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="menu-overlay"></div>
+      </header>
+      <div class="visual">
+        <ul>
+          <li class="active">
+            <a href="#"
+              ><img
+                src="img/imageye___-_imgi_10_홈슬라이드-2025_kv_PC-사본.jpg"
+                alt=""
+              />
+              <div class="txt">
+                <h3>Kiaf SEOUL 2026</h3>
+                <h4>2026. 9. 2 - 6</h4>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="#"
+              ><img
+                src="img/imageye___-_imgi_41_홈슬라이드-2025_PC-사본-2.jpg"
+                alt=""
+              />
+              <div class="txt">
+                <h3>Kiaf SEOUL 2026</h3>
+                <h4>2026. 9. 2 - 6</h4>
+              </div></a
+            >
+          </li>
+          <li>
+            <a href="#"
+              ><img
+                src="img/imageye___-_imgi_4_홈슬라이드-2025_PC-사본.jpg"
+                alt=""
+              />
+              <div class="txt">
+                <h3>Kiaf SEOUL 2026</h3>
+                <h4>2026. 9. 2 - 6</h4>
+              </div></a
+            >
+          </li>
+          <li>
+            <a href="#"
+              ><img
+                src="img/imageye___-_imgi_38_홈슬라이드-2025_kv_PC-1.jpg"
+                alt=""
+              />
+              <div class="txt">
+                <h3>Kiaf SEOUL 2026</h3>
+                <h4>2026. 9. 2 - 6</h4>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="visual-pagination">
+          <span class="current-page">01</span>
+          <span class="divider">/</span>
+          <span class="total-page">04</span>
+        </div>
+      </div>
+      <div class="exhibition-section">
+        <div class="section-header">
+          <h2>Exhibitions <span>주요행사</span></h2>
+          <div class="view-all-btn"><a href="#">주요행사 바로가기</a></div>
+        </div>
+
+        <div class="carousel-container">
+          <div class="carousel-track">
+            <!-- 카드 1 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_16_exhibitions_poster1.png"
+                    alt="전시회 1"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>서울미디어시티비엔날레</h3>
+                  <p>
+                    8.26.-11.23. | 서울시립미술관, 낙원상가, 서울아트시네마,
+                    청년예술청
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 2 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_6_exhibitions_poster2.png"
+                    alt="전시회 2"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>세계서예전북비엔날레</h3>
+                  <p>9.26.-10.26. | 한국소리문화의전당 등</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 3 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_8_exhibitions_poster13.png"
+                    alt="전시회 3"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>아시아프</h3>
+                  <p>8.12.-9.7. | 문화역서울284</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 4 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_9_exhibitions_poster5.png"
+                    alt="전시회 4"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>전남국제수묵비엔날레</h3>
+                  <p>8.30.-10.31. | 목포시, 진도군, 해남군 등</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 5 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_12_exhibitions_poster8.png"
+                    alt="전시회 5"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>아시아프</h3>
+                  <p>8.12.-9.7. | 문화역서울284</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 6 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_13_exhibitions_poster9.png"
+                    alt="전시회 6"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>키아프 서울</h3>
+                  <p>9.3.-9.7. | 코엑스 홀 A, B</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 7 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_14_exhibitions_poster10.png"
+                    alt="전시회 7"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>프리즈 서울</h3>
+                  <p>9.3.-9.6. | 코엑스 홀 C, D</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 8 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_15_exhibitions_poster11.png"
+                    alt="전시회 8"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>MMCA 서울 상설전 <br />《한국현대미술 하이라이트》</h3>
+                  <p>25.5.1.-26.5.3. | 국립현대미술관 서울 1, 2 전시실</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 9 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_17_exhibitions_poster14.jpg"
+                    alt="전시회 9"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>아르코데이</h3>
+                  <p>8.26.-9.7. | 아르코미술관, 아르코예술극장</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 10 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_10_exhibitions_poster6.png"
+                    alt="전시회 10"
+                    class="cardimg"
+                  />
+                </div>
+
+                <div class="card-info">
+                  <h3>광주디자인비엔날레</h3>
+                  <p>8.30.-11.2. | 광주비엔날레 전시관</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- 카드 11 -->
+            <div class="exhibition-card">
+              <a href="#">
+                <div class="img-wrap">
+                  <img
+                    src="img/imageye___-_imgi_7_exhibitions_poster_x4.png"
+                    alt="전시회 11"
+                    class="cardimg"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>대구사진비엔날레</h3>
+                  <p>9.18.-11.16. | 대구문화예술회관 등</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="Program">
+        <li>
+          <div class="section-header2">
+            <h2>Program <span>기획 프로그램</span></h2>
+            <div class="view-all-btn"><a href="#">프로그램 바로가기</a></div>
+          </div>
+          <h3>
+            한국 작가를 집중 조망하는 협력전시,<br />
+            미술여행, 키아프 · 프리즈 서울과 함께하는<br />
+            국제 컨퍼런스를 소개합니다.
+          </h3>
+          <h4><a href="#">협력전시 +</a></h4>
+          <h4><a href="#">미술여행 +</a></h4>
+          <h4><a href="#">컨퍼런스 +</a></h4>
+        </li>
+        <li>
+          <div class="rightimg">
+            <ul>
+              <li>
+                <img src="img/imageye___-_imgi_19_sec03_img1.png" alt="" />
+              </li>
+              <li>
+                <img src="img/imageye___-_imgi_20_sec03_img2.png" alt="" />
+              </li>
+              <li>
+                <img src="img/imageye___-_imgi_21_sec03_img3.png" alt="" />
+              </li>
+              <li>
+                <img src="img/imageye___-_imgi_18_sec03_img4.png" alt="" />
+              </li>
+            </ul>
+          </div>
+          <div class="button2">
+            <i class="fa-solid fa-circle-chevron-left"></i
+            ><i class="fa-solid fa-circle-chevron-right"></i>
+          </div>
+        </li>
+      </ul>
+      <div class="partners">
+        <h2>Partners</h2>
+        <h5>협력기관</h5>
+        <div class="partners-logo">
+          <img src="img/imageye___-_imgi_24_sec05_partners1.png" alt="" />
+          <img src="img/imageye___-_imgi_26_sec05_partners3.png" alt="" />
+          <img src="img/imageye___-_imgi_25_sec05_partners2.png" alt="" />
+          <img src="img/imageye___-_imgi_27_sec05_partners4.png" alt="" />
+          <img src="img/imageye___-_imgi_29_sec05_partners6.png" alt="" />
+          <img src="img/imageye___-_imgi_28_sec05_partners5.png" alt="" />
+          <img src="img/imageye___-_imgi_30_sec05_partners7.png" alt="" />
+          <img src="img/imageye___-_imgi_31_sec05_partners8.png" alt="" />
+          <img src="img/imageye___-_imgi_32_sec05_partners9.png" alt="" />
+          <img src="img/imageye___-_imgi_34_sec05_partners11.png" alt="" />
+          <img src="img/imageye___-_imgi_35_sec05_partners12.png" alt="" />
+          <img src="img/imageye___-_imgi_36_sec05_partners13.png" alt="" />
+          <img src="img/imageye___-_imgi_37_sec05_partners14.png" alt="" />
+          <img src="img/imageye___-_imgi_38_sec05_partners15.png" alt="" />
+        </div>
+      </div>
+      <footer>
+        <ul>
+          <li><img src="img/imageye___-_imgi_1_logo (1).png" alt="" /></li>
+          <li>
+            <h4>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a
+              ><a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            </h4>
+
+            <p>@ Copyright Kiaf SEOUL</p>
+          </li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>

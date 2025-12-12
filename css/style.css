@@ -1,0 +1,872 @@
+* {
+  margin: 0px;
+  padding: 0px;
+}
+ul {
+  list-style: none;
+}
+a {
+  text-decoration: inherit;
+  color: inherit;
+}
+
+/* ============================================
+   헤더
+============================================ */
+.hamburger {
+  display: none; /* PC 숨김 */
+  width: 30px;
+  height: 20px;
+  position: relative;
+  cursor: pointer;
+  z-index: 2000; /* 메뉴(1500)보다 위에 있어야 함 */
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #fff; /* 기본: 흰색 */
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0;
+}
+.hamburger span:nth-child(2) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.hamburger span:nth-child(3) {
+  bottom: 0;
+}
+
+/* 햄버거 활성화 (X모양 + 검은색 변경) */
+.hamburger.active span {
+  background-color: #222; /* 흰색 배경 위니까 검은색으로 변경 */
+}
+.hamburger.active span:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  bottom: 50%;
+  transform: translateY(50%) rotate(-45deg);
+}
+
+/* ============================================
+   [추가] 메뉴 오버레이 (배경 어둡게)
+============================================ */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6); /* 반투명 검정 */
+  z-index: 1400; /* 메뉴 바로 아래 */
+  display: none; /* 기본 숨김 */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.menu-overlay.active {
+  display: block;
+  opacity: 1;
+}
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 7%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+
+  backdrop-filter: blur(0);
+  transition: background 0.3s ease;
+}
+
+header h1 img {
+  width: 150px;
+  filter: brightness(0) invert(1);
+}
+
+header nav ul {
+  display: flex;
+  gap: 40px;
+}
+
+header nav ul li a {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+header nav ul li a:hover {
+  opacity: 0.7;
+}
+
+/* ============================================
+   비주얼 슬라이더
+============================================ */
+.visual {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  overflow: hidden;
+}
+
+.visual ul {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.visual ul li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.visual ul li.active {
+  opacity: 1;
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.visual ul li.prev {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.visual ul li a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.visual ul li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+
+.visual .txt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: black;
+  z-index: 10;
+}
+
+.visual .txt h3 {
+  letter-spacing: -4px;
+  font-size: 3.5rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  font-family: "MD Nichrome Regular";
+}
+
+.visual .txt h4 {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.visual-pagination {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  z-index: 100;
+  color: white;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: Arial, sans-serif;
+}
+
+.current-page {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.divider {
+  font-size: 1.5rem;
+  opacity: 0.7;
+  margin: 0 5px;
+}
+
+.total-page {
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+/* ============================================
+   섹션 헤더
+============================================ */
+.section-header {
+  padding: 140px 40px 30px 120px;
+}
+
+.section-header h2 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.section-header h2 span {
+  font-size: 1.1rem;
+  color: #222;
+  margin-left: 5px;
+}
+
+.view-all-btn {
+  font-weight: 900;
+  font-size: 1.2rem;
+  margin-top: 40px;
+  background: #3a83ff;
+  color: #fff;
+  padding: 1% 80px 1% 30px;
+
+  display: inline-block;
+  margin-bottom: 50px;
+}
+
+/* ============================================
+   카드 캐러셀
+============================================ */
+.carousel-container {
+  width: 100%;
+  padding: 70px 60px 40px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  padding: 28px 0 80px;
+  overflow: visible;
+}
+
+.exhibition-card {
+  width: 350px;
+  flex: 0 0 350px;
+  overflow: visible;
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.exhibition-card > a {
+  display: block;
+  overflow: visible;
+}
+
+.img-wrap {
+  width: 100%;
+  height: 450px;
+  overflow: visible;
+  position: relative;
+}
+
+.cardimg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 0.45s ease;
+  transform-origin: center bottom;
+  will-change: transform;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.exhibition-card:hover .cardimg {
+  transform: translateY(-22px) scale(1.1);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.22);
+}
+
+.exhibition-card:hover {
+  z-index: 50;
+}
+
+.card-info {
+  margin-top: 20px;
+  padding: 12px 4px;
+  background: transparent;
+  position: relative;
+  z-index: 2;
+}
+
+.card-info h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.card-info p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* ============================================
+   프로그램 섹션
+============================================ */
+.Program {
+  box-sizing: border-box;
+  padding: 140px;
+  background-color: rgb(22, 19, 17);
+  color: white;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: space-between;
+}
+
+.Program li {
+  width: calc(100% / 2);
+}
+
+.Program img {
+  width: 100%;
+  display: block;
+}
+
+.rightimg {
+  width: 95%;
+  margin: 60px auto 0px;
+  overflow: hidden;
+}
+
+.rightimg ul {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.rightimg li {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.section-header2 h2 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.section-header2 h2 span {
+  font-size: 1.1rem;
+  color: #ccc;
+  margin-left: 10px;
+}
+
+.Program li h3 {
+  font-size: 1.6rem;
+  margin-bottom: 50px;
+  line-height: 3rem;
+}
+
+.Program li h4 {
+  width: 200px;
+  font-size: 1.4rem;
+  line-height: 2.8rem;
+}
+
+.Program li h4:hover {
+  color: rgb(69, 153, 187);
+}
+
+.Program li:last-child {
+  position: relative;
+}
+
+.button2 {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 30px;
+  position: absolute;
+  top: 40%;
+  opacity: 0;
+}
+.Program li:last-child:hover .button2 {
+  opacity: 1;
+}
+
+.button2 i {
+  display: inline-block;
+  font-size: 40px;
+  color: rgb(69, 153, 187);
+  cursor: pointer;
+}
+
+/* ============================================
+   파트너스
+============================================ */
+.partners {
+  width: 100%;
+  height: 70vh;
+  background-color: rgb(22, 19, 17);
+  color: white;
+  padding-top: 60px;
+  box-sizing: border-box;
+}
+
+.partners h2 {
+  text-align: center;
+  font-size: 3.5rem;
+  font-weight: 900;
+}
+
+.partners h5 {
+  text-align: center;
+  font-size: 1.2rem;
+  margin: 10px 0px 50px;
+}
+
+.partners-logo {
+  padding: 0% 10%;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.partners-logo img {
+  display: block;
+  width: calc(100% / 7);
+  height: 30px;
+  object-fit: contain;
+  margin-top: 50px;
+}
+
+/* ============================================
+   푸터
+============================================ */
+footer {
+  width: 100%;
+  padding: 6% 0%;
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+}
+
+footer ul {
+  width: 80%;
+  margin: 0px auto;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+
+footer ul p {
+  margin-top: 30px;
+}
+
+footer ul h4 {
+  text-align: right;
+}
+
+footer ul h4 i {
+  font-size: 1.5rem;
+}
+
+/* ============================================
+   태블릿 (768px ~ 1024px)
+============================================ */
+@media (max-width: 1024px) {
+  /* 헤더 */
+  header {
+    padding: 20px 5%;
+  }
+
+  header h1 img {
+    width: 120px;
+  }
+
+  header nav ul {
+    gap: 25px;
+  }
+
+  header nav ul li a {
+    font-size: 1rem;
+  }
+
+  /* 비주얼 */
+  .visual {
+    height: 60vh;
+  }
+
+  .visual .txt h3 {
+    font-size: 2.5rem;
+  }
+
+  .visual .txt h4 {
+    font-size: 1.2rem;
+  }
+
+  .visual-pagination {
+    bottom: 30px;
+    right: 30px;
+  }
+
+  .current-page {
+    font-size: 2rem;
+  }
+
+  /* 섹션 헤더 */
+  .section-header {
+    padding: 100px 30px 20px 60px;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+  }
+
+  .view-all-btn {
+    padding: 10px 60px 10px 25px;
+    font-size: 1rem;
+  }
+
+  /* 카드 캐러셀 */
+  .carousel-container {
+    padding: 50px 30px 30px;
+  }
+
+  .exhibition-card {
+    width: 280px;
+    flex: 0 0 280px;
+  }
+
+  .img-wrap {
+    height: 360px;
+  }
+
+  .card-info h3 {
+    font-size: 15px;
+  }
+
+  .card-info p {
+    font-size: 13px;
+  }
+
+  /* 프로그램 */
+  .Program {
+    padding: 80px 60px;
+    height: auto;
+    min-height: 80vh;
+  }
+
+  .section-header2 h2 {
+    font-size: 2.5rem;
+  }
+
+  .Program li h3 {
+    font-size: 1.3rem;
+    line-height: 2.2rem;
+    margin-bottom: 30px;
+  }
+
+  .Program li h4 {
+    font-size: 1.2rem;
+    line-height: 2.4rem;
+  }
+
+  /* 파트너스 */
+  .partners {
+    height: auto;
+    padding: 60px 20px;
+  }
+
+  .partners h2 {
+    font-size: 2.5rem;
+  }
+
+  .partners-logo img {
+    width: calc(100% / 5);
+    margin-top: 40px;
+  }
+
+  /* 푸터 */
+  footer ul {
+    width: 90%;
+  }
+}
+
+/* ============================================
+   모바일 (~ 767px)
+============================================ */
+@media (max-width: 767px) {
+  /* 헤더 */
+  header {
+    padding: 15px 5%;
+    /* flex-direction: row; */
+    justify-content: space-between;
+    align-items: center;
+    background-color: transparent;
+  }
+
+  /* 모바일 로고 사이즈 */
+  header h1 img {
+    width: 100px;
+  }
+
+  /* 햄버거 버튼 보이기 */
+  .hamburger {
+    display: block;
+  }
+
+  /* 네비게이션 (오른쪽 슬라이드 패널) */
+  header nav {
+    position: fixed;
+    top: 0;
+    right: -100%; /* 화면 밖 숨김 */
+    width: 40%; /* 화면의 60%만 차지 (원하는 너비로 조절 가능) */
+    height: 100vh;
+    background-color: #fff; /* 흰색 배경 */
+    display: flex;
+    justify-content: center;
+    align-items: left;
+    padding-top: 150px;
+    box-sizing: border-box;
+    transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* 부드러운 움직임 */
+    z-index: 1500;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1); /* 그림자 추가 */
+  }
+
+  /* 메뉴 활성화 */
+  header nav.active {
+    right: 0;
+  }
+
+  /* 메뉴 리스트 */
+  header nav ul {
+    flex-direction: column;
+    gap: 30px;
+    text-align: left; /* 왼쪽 정렬 혹은 center */
+    width: 100%;
+    padding-left: 40px; /* 왼쪽 여백 */
+    box-sizing: border-box;
+  }
+
+  /* 메뉴 텍스트 스타일 */
+  header nav ul li a {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #222; /* 흰 배경이므로 검은 글씨 */
+    display: block;
+  }
+
+  header nav ul li a:hover {
+    color: #3a83ff; /* 포인트 컬러 */
+  }
+  /* 비주얼 */
+  .visual {
+    height: 50vh;
+  }
+
+  .visual .txt h3 {
+    font-size: 1.8rem;
+    letter-spacing: -2px;
+  }
+
+  .visual .txt h4 {
+    font-size: 1rem;
+  }
+
+  .visual-pagination {
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .current-page {
+    font-size: 1.5rem;
+  }
+
+  .divider {
+    font-size: 1.2rem;
+  }
+
+  .total-page {
+    font-size: 1rem;
+  }
+
+  /* 섹션 헤더 */
+  .section-header {
+    padding: 80px 20px 20px 20px;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+
+  .section-header h2 span {
+    font-size: 0.9rem;
+    display: block;
+    margin-left: 0;
+    margin-top: 5px;
+  }
+
+  .view-all-btn {
+    padding: 10px 40px 10px 20px;
+    font-size: 0.9rem;
+    margin-top: 20px;
+    margin-bottom: 30px;
+  }
+
+  /* 카드 캐러셀 */
+  .carousel-container {
+    padding: 30px 15px 20px;
+  }
+
+  .carousel-track {
+    gap: 20px;
+    padding: 20px 0 50px;
+  }
+
+  .exhibition-card {
+    width: 220px;
+    flex: 0 0 220px;
+  }
+
+  .img-wrap {
+    height: 280px;
+  }
+
+  .exhibition-card:hover .cardimg {
+    transform: translateY(-10px) scale(1.05);
+  }
+
+  .card-info {
+    margin-top: 15px;
+    padding: 10px 4px;
+  }
+
+  .card-info h3 {
+    font-size: 14px;
+  }
+
+  .card-info p {
+    font-size: 12px;
+  }
+
+  /* 프로그램 */
+  .Program {
+    padding: 60px 20px;
+    flex-direction: column;
+    height: auto;
+    gap: 40px;
+  }
+
+  .Program li {
+    width: 100%;
+  }
+
+  .section-header2 h2 {
+    font-size: 2rem;
+  }
+
+  .section-header2 h2 span {
+    font-size: 0.9rem;
+    display: block;
+    margin-left: 0;
+    margin-top: 5px;
+  }
+
+  .Program li h3 {
+    font-size: 1.1rem;
+    line-height: 1.8rem;
+    margin-bottom: 25px;
+  }
+
+  .Program li h4 {
+    width: 100%;
+    font-size: 1.1rem;
+    line-height: 2rem;
+  }
+
+  .rightimg {
+    width: 100%;
+    margin: 40px auto 0;
+  }
+
+  .button2 {
+    top: 35%;
+  }
+
+  .button2 i {
+    font-size: 30px;
+  }
+
+  /* 파트너스 */
+  .partners {
+    padding: 50px 15px;
+  }
+
+  .partners h2 {
+    font-size: 2rem;
+  }
+
+  .partners h5 {
+    font-size: 1rem;
+    margin: 10px 0 30px;
+  }
+
+  .partners-logo {
+    padding: 0 5%;
+  }
+
+  .partners-logo img {
+    width: calc(100% / 3);
+    margin-top: 30px;
+    height: 25px;
+  }
+
+  /* 푸터 */
+  footer {
+    padding: 10% 0;
+  }
+
+  footer ul {
+    width: 90%;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  footer ul li:first-child img {
+    width: 120px;
+  }
+
+  footer ul h4 {
+    text-align: center;
+  }
+
+  footer ul p {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+  }
+}
